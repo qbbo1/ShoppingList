@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             x:Class="ShoppingList.Views.ShoppingListItemView"
+             x:DataType="models:ShoppingListItem">
+
+    <Border Style="{StaticResource ListRow}"
+            StrokeThickness="1">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="10" />
+        </Border.StrokeShape>
+
+        <Grid ColumnDefinitions="Auto,2*,*,*,Auto" ColumnSpacing="5">
+            
+            <Grid.Triggers>
+                <DataTrigger TargetType="Grid" Binding="{Binding Status}" Value="True">
+                    <Setter Property="Opacity" Value="0.5" />
+                </DataTrigger>
+            </Grid.Triggers>
+
+            <CheckBox
+                Grid.Column="0"
+                VerticalOptions="Center"
+                IsChecked="{Binding Status}"
+                CheckedChanged="OnFieldEdited" />
+
+            <Entry
+                Style="{StaticResource EntryStyle}"
+                Grid.Column="1"
+                VerticalOptions="Center"
+                Text="{Binding Name}"
+                Unfocused="OnFieldEdited"
+                Completed="OnFieldEdited"
+                Placeholder="Nazwa" />
+
+            <Grid 
+                Grid.Column="2"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="2"
+                VerticalOptions="Center">
+
+                <Button 
+                    Grid.Column="0"
+                    Text="−"
+                    Style="{StaticResource ButtonStyle}"
+                    WidthRequest="36" HeightRequest="36"
+                    MinimumWidthRequest="0"
+                    Padding="0"
+                    Clicked="OnDecreaseClicked" />
+
+                <Entry 
+                    Grid.Column="1"
+                    Style="{StaticResource EntryStyle}"
+                    Text="{Binding Amount}"
+                    Placeholder="0"
+                    Keyboard="Numeric"
+                    MaxLength="4"
+                    HorizontalTextAlignment="Center"
+                    TextChanged="OnAmountTextChanged"
+                    Unfocused="OnFieldEdited"
+                    Completed="OnFieldEdited" />
+
+                <Button 
+                    Grid.Column="2"
+                    Text="+"
+                    Style="{StaticResource ButtonStyle}"
+                    WidthRequest="36" HeightRequest="36"
+                    MinimumWidthRequest="0"
+                    Padding="0"
+                    Clicked="OnIncreaseClicked" />
+            </Grid>
+
+            <Entry
+                Style="{StaticResource EntryStyle}"
+                Grid.Column="3"
+                VerticalOptions="Center"
+                Text="{Binding Unit}"
+                Unfocused="OnFieldEdited"
+                Completed="OnFieldEdited"
+                Placeholder="Jednostka" />
+
+            <Button
+                Style="{StaticResource ButtonStyle}"
+                Grid.Column="4"
+                VerticalOptions="Center"
+                Text="✕"
+                Clicked="OnDeleteButtonClicked" />
+        </Grid>
+    </Border>
+</ContentView>
