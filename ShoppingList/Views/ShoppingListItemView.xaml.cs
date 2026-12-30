@@ -18,6 +18,7 @@ public partial class ShoppingListItemView : ContentView
 
     private void OnDecreaseClicked(object sender, EventArgs e)
     {
+        if (BindingContext is ShoppingListItem item && item.Amount > 0)
         {
             item.Amount--;
             ItemEdited?.Invoke(this, EventArgs.Empty);
