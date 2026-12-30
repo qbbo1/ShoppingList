@@ -56,6 +56,7 @@ namespace ShoppingList.Models
 
         private void ShowDefaultCategories()
         {
+            string[] defaults = { "Warzywa i owoce", "Nabiał", "Mięso", "Pieczywo", "Chemia" };
 
             foreach (var name in defaults)
                 Categories.Add(new ItemCategory { Name = name });
