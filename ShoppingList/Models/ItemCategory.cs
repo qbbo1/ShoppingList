@@ -6,7 +6,17 @@ namespace ShoppingList.Models
     public class ItemCategory : INotifyPropertyChanged
     {
         private bool _isExpanded = true;
-        public string Name { get; set; } = "";
+        private string _name = "";
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (_name == value) return;
+                _name = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+            }
+        }
         public ObservableCollection<ShoppingListItem> Items { get; set; } = new();
         public event PropertyChangedEventHandler? PropertyChanged;
 

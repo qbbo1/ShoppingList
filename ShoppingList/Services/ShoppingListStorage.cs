@@ -26,7 +26,7 @@ namespace ShoppingList.Services
         public void Save(IEnumerable<ItemCategory> categories)
         {
             string json = JsonSerializer.Serialize(categories);
-            File.WriteAllTextAsync(_filePath, json);
+            File.WriteAllText(_filePath, json);
         }
     }
 }
