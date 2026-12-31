@@ -4,7 +4,8 @@
              x:Class="ShoppingList.Views.ShoppingListPage"
              xmlns:models="clr-namespace:ShoppingList.Models"
              xmlns:views="clr-namespace:ShoppingList.Views"
-             x:DataType="views:ShoppingListPage"
+             xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
+             x:DataType="viewmodels:ShoppingListViewModel"
              Title="Lista zakupów"
              Style="{StaticResource MainBackground}">
     <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,5*,*">
@@ -12,17 +13,18 @@
         <Button
             Style="{StaticResource ButtonStyle}"
             Text="Dodaj kategorię"
-            Clicked="OnAddCategoryClicked"
+            Command="{Binding AddCategoryCommand}"
             Grid.Column="1"
             Margin="0,15,0,30"/>
 
         <CollectionView 
             Grid.Row="1" 
             Grid.Column="1" 
-            x:Name="categoriesView">
+            ItemsSource="{Binding Categories}">
+            
             <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <views:ItemCategoryView CategoryChanged="OnCategoryChanged" CategoryDelete="OnDeleteRequested" />
+                <DataTemplate x:DataType="models:ItemCategory">
+                    <views:ItemCategoryView />
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

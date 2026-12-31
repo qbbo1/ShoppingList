@@ -2,11 +2,14 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
              x:Class="ShoppingList.Views.ShoppingListItemView"
              x:DataType="models:ShoppingListItem">
 
-    <Border Style="{StaticResource ListRow}"
-            StrokeThickness="1">
+    <Border 
+        Style="{StaticResource ListRow}"
+        StrokeThickness="1">
+        
         <Border.StrokeShape>
             <RoundRectangle CornerRadius="10" />
         </Border.StrokeShape>
@@ -22,16 +25,13 @@
             <CheckBox
                 Grid.Column="0"
                 VerticalOptions="Center"
-                IsChecked="{Binding Status}"
-                CheckedChanged="OnFieldEdited" />
+                IsChecked="{Binding Status}" />
 
             <Entry
                 Style="{StaticResource EntryStyle}"
                 Grid.Column="1"
                 VerticalOptions="Center"
                 Text="{Binding Name}"
-                Unfocused="OnFieldEdited"
-                Completed="OnFieldEdited"
                 Placeholder="Nazwa" />
 
             <Grid 
@@ -44,10 +44,10 @@
                     Grid.Column="0"
                     Text="−"
                     Style="{StaticResource ButtonStyle}"
-                    WidthRequest="36" HeightRequest="36"
-                    MinimumWidthRequest="0"
+                    WidthRequest="35" HeightRequest="35"
                     Padding="0"
-                    Clicked="OnDecreaseClicked" />
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=DecreaseCommand}"
+                    CommandParameter="{Binding .}"/>
 
                 <Entry 
                     Grid.Column="1"
@@ -57,18 +57,16 @@
                     Keyboard="Numeric"
                     MaxLength="4"
                     HorizontalTextAlignment="Center"
-                    TextChanged="OnAmountTextChanged"
-                    Unfocused="OnFieldEdited"
-                    Completed="OnFieldEdited" />
+                    TextChanged="OnAmountTextChanged"/>
 
                 <Button 
                     Grid.Column="2"
                     Text="+"
                     Style="{StaticResource ButtonStyle}"
-                    WidthRequest="36" HeightRequest="36"
-                    MinimumWidthRequest="0"
+                    WidthRequest="35" HeightRequest="35"
                     Padding="0"
-                    Clicked="OnIncreaseClicked" />
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=IncreaseCommand}"
+                    CommandParameter="{Binding .}"/>
             </Grid>
 
             <Entry
@@ -76,8 +74,6 @@
                 Grid.Column="3"
                 VerticalOptions="Center"
                 Text="{Binding Unit}"
-                Unfocused="OnFieldEdited"
-                Completed="OnFieldEdited"
                 Placeholder="Jednostka" />
 
             <Button
@@ -85,7 +81,8 @@
                 Grid.Column="4"
                 VerticalOptions="Center"
                 Text="✕"
-                Clicked="OnDeleteButtonClicked" />
+                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=DeleteItemCommand}"
+                CommandParameter="{Binding .}" />
         </Grid>
     </Border>
 </ContentView>

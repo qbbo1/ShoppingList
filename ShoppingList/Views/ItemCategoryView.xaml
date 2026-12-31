@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ShoppingList.Models"
              xmlns:views="clr-namespace:ShoppingList.Views"
+             xmlns:viewmodels="clr-namespace:ShoppingList.ViewModels"
              x:Class="ShoppingList.Views.ItemCategoryView"
              x:DataType="models:ItemCategory">
     <Border 
@@ -9,15 +10,16 @@
         Padding="10"
         Stroke="{AppThemeBinding Light=#DADFDA, Dark=#333333}"
         StrokeThickness="1">
-        <VerticalStackLayout Spacing="6">
+        <VerticalStackLayout Spacing="5">
 
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="5">
 
                 <Button Grid.Column="0"
                     Style="{StaticResource ButtonStyle}"
                     Text="▼"
-                    Clicked="OnExpand">
-                    
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=ExpandCommand}"
+                    CommandParameter="{Binding .}">
+
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding IsExpanded}" Value="False">
                             <Setter Property="Text" Value="▶" />
@@ -30,28 +32,27 @@
                    Placeholder="Nazwa kategorii"
                    FontSize="20"
                    FontAttributes="Bold"
-                   VerticalOptions="Center"
-                   Unfocused="OnNameEdited"
-                   Completed="OnNameEdited" />
+                   VerticalOptions="Center" />
 
                 <Button
                     Style="{StaticResource ButtonStyle}"
                     Text="Dodaj produkt"
-                    Clicked="OnAddItemClicked"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=AddItemCommand}"
+                    CommandParameter="{Binding .}"
                     Grid.Column="2"/>
+                
                 <Button
                     Style="{StaticResource ButtonStyle}"
                     Text="✕"
-                    Clicked="OnDeleteCategoryClicked"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ShoppingListViewModel}}, Path=DeleteCategoryCommand}"
+                    CommandParameter="{Binding .}"
                     Grid.Column="3"/>
             </Grid>
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:ShoppingListItem">
-                        <views:ShoppingListItemView
-                            ItemEdited="OnItemEdited"
-                            DeleteRequested="OnItemDeleteRequested" />
+                        <views:ShoppingListItemView />
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
